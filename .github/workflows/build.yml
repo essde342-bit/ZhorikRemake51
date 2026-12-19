@@ -24,13 +24,13 @@ jobs:
           gradle-version: '8.12'
 
       - name: Extract project
-        run: unzip -q AetherPanel-1.21.4-v1.2.0-source.zip
+        run: unzip -oq AetherPanel-1.21.4-v1.2.0-source.zip
 
       - name: Apply Redwire ClickGUI port
-        run: base64 --decode redwire-gui.patch.gz.b64 | gzip -d | git apply
+        run: base64 --decode redwire-gui.patch.gz.b64 | gzip -d | git apply --directory=AetherPanel-1.21.4
 
       - name: Apply antialiased GUI renderer
-        run: base64 --decode smooth-render.patch.gz.b64 | gzip -d | git apply
+        run: base64 --decode smooth-render.patch.gz.b64 | gzip -d | git apply --directory=AetherPanel-1.21.4
 
       - name: Set product name to ZhorikClient
         run: |
