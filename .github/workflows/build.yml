@@ -27,10 +27,10 @@ jobs:
         run: unzip -oq AetherPanel-1.21.4-v1.2.0-source.zip
 
       - name: Apply Redwire ClickGUI port
-        run: base64 --decode redwire-gui.patch.gz.b64 | gzip -d | git apply --directory=AetherPanel-1.21.4
+        run: base64 --decode redwire-gui.patch.gz.b64 | gzip -d | git apply
 
       - name: Apply antialiased GUI renderer
-        run: base64 --decode smooth-render.patch.gz.b64 | gzip -d | git apply --directory=AetherPanel-1.21.4
+        run: base64 --decode smooth-render.patch.gz.b64 | gzip -d | git apply
 
       - name: Set product name to ZhorikClient
         run: |
@@ -75,9 +75,6 @@ jobs:
 
       - name: Improve UI typography and add watermark logo
         run: python3 apply-branding.py
-
-      - name: Integrate KillAura combat module
-        run: python3 integrate-killaura.py
 
       - name: Build ZhorikClient
         working-directory: AetherPanel-1.21.4
