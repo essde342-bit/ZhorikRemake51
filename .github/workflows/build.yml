@@ -24,13 +24,16 @@ jobs:
           gradle-version: '8.12'
 
       - name: Extract project
-        run: unzip -oq AetherPanel-1.21.4-v1.2.0-source.zip
+        run: |
+          mkdir -p source-bundle
+          unzip -oq AetherPanel-1.21.4-v1.2.0-source.zip -d source-bundle
+          unzip -oq source-bundle/AetherPanel-1.21.4-v1.2.0-source.zip
 
       - name: Apply Redwire ClickGUI port
-        run: base64 --decode redwire-gui.patch.gz.b64 | gzip -d | git apply
+        run: base64 --decode source-bundle/redwire-gui.patch.gz.b64 | gzip -d | git apply
 
       - name: Apply antialiased GUI renderer
-        run: base64 --decode smooth-render.patch.gz.b64 | gzip -d | git apply
+        run: base64 --decode source-bundle/smooth-render.patch.gz.b64 | gzip -d | git apply
 
       - name: Set product name to ZhorikClient
         run: |
@@ -74,7 +77,7 @@ jobs:
           PY
 
       - name: Improve UI typography and add watermark logo
-        run: python3 apply-branding.py
+        run: python3 source-bundle/apply-branding.py
 
       - name: Build ZhorikClient
         working-directory: AetherPanel-1.21.4
