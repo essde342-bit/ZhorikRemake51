@@ -62,7 +62,7 @@ public final class TargetEsp {
         float glow = (float) PanelConfig.espGlow;
 
         // TODO verify on build: tick progress accessor for 1.21.4 Yarn (used for smooth interpolation).
-        float delta = context.tickCounter().getTickProgress(true);
+        float delta = context.tickCounter().getTickDelta(true);
         double px = MathHelper.lerp(delta, t.prevX, t.getX());
         double py = MathHelper.lerp(delta, t.prevY, t.getY());
         double pz = MathHelper.lerp(delta, t.prevZ, t.getZ());
