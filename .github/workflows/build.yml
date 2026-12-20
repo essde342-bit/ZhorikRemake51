@@ -26,6 +26,24 @@ jobs:
       - name: Extract project
         run: unzip -oq ZhorikClient-1.21.4-src-v1.2.1.zip
 
+      - name: Prioritize Maven Central for plugin dependencies
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          settings = Path("AetherPanel-1.21.4/settings.gradle")
+          content = settings.read_text(encoding="utf-8")
+          old = """        maven { url = 'https://maven.fabricmc.net/' }
+                  gradlePluginPortal()
+                  mavenCentral()"""
+          new = """        maven { url = 'https://maven.fabricmc.net/' }
+                  mavenCentral()
+                  gradlePluginPortal()"""
+          if old not in content:
+              raise SystemExit("Expected plugin repository order was not found in settings.gradle")
+          settings.write_text(content.replace(old, new, 1), encoding="utf-8")
+          PY
+
       - name: Build ZhorikClient
         working-directory: AetherPanel-1.21.4
         run: gradle --no-daemon build
