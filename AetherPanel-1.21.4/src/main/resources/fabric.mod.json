@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "aetherpanel",
+  "version": "${version}",
+  "name": "ZhorikClient",
+  "description": "A multi-column client-side ClickGUI and information HUD for Minecraft 1.21.4.",
+  "authors": [
+    "Aether"
+  ],
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.aether.panel.AetherPanelClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.9",
+    "minecraft": "1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "icon": "assets/aetherpanel/icon.png"
+}
